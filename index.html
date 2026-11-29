@@ -254,7 +254,7 @@
   <!-- ==================== 100% FULLSCREEN DISTRACTION-FREE EXAM TERMINAL ==================== -->
   <div id="examOverlay" role="dialog" aria-modal="true" aria-label="Full Screen Typing Test Terminal">
     <!-- Top Exam Control Header (TCS iON / AIIMS CRE Style) -->
-    <div class="bg-[#2c5282] text-white px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md shrink-0">
+    <div id="examTopHeaderBar" class="bg-[#2c5282] text-white px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md shrink-0">
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
         <span id="examHeaderTitle" class="font-display font-extrabold text-sm sm:text-base tracking-tight">English Typing Test</span>
         <div class="inline-flex items-center bg-white/15 rounded-lg p-0.5">
@@ -295,19 +295,40 @@
       </div>
     </div>
 
-    <!-- Exam Workspace: Top Reference Passage + Bottom Pastel-Green Typing Area -->
-    <div class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col gap-3 sm:gap-4 overflow-hidden">
+    <!-- TCS iON SSC CGL Sub-Header (Shown exclusively when SSC CGL DEST is active) -->
+    <div id="cglTcsSubheader" class="hidden shrink-0 bg-white border-b border-slate-300">
+      <div class="px-3 sm:px-5 pt-2 pb-1.5 flex items-center justify-between gap-2">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-[#38a3f1] text-white text-[11px] font-bold">Group A</span>
+          <div class="text-xs font-semibold text-slate-600">Sections</div>
+          <div class="inline-flex items-center border border-slate-300 bg-slate-50">
+            <span class="w-6 h-6 bg-[#7cb342] inline-block border-r border-white"></span>
+            <span class="px-3 py-1 bg-[#7cb342] text-white text-xs font-bold">Section A</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
+          <div class="w-9 h-9 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center font-extrabold text-sm">👤</div>
+          <span id="cglCandidateBadge" class="text-sm font-extrabold text-slate-900">Aspirant</span>
+        </div>
+      </div>
+      <div class="bg-[#2c7fb8] text-white px-3 sm:px-5 py-1.5 text-xs sm:text-sm font-bold tracking-wide">
+        Keyboard Layout: QWERTY &nbsp;&nbsp; Language: English
+      </div>
+    </div>
+
+    <!-- Exam Workspace: Standard Full-Width OR SSC CGL Compact Left-Aligned Dual Boxes -->
+    <div id="examWorkspaceContainer" class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col gap-3 sm:gap-4 overflow-hidden">
       <!-- Reference Passage Box -->
-      <div class="flex-1 bg-white border-2 border-slate-400 rounded-xl shadow-inner overflow-hidden flex flex-col min-h-0">
-        <div class="bg-slate-100 border-b border-slate-300 px-3.5 py-1.5 flex items-center justify-between text-xs font-semibold text-slate-600 shrink-0">
+      <div id="examRefCard" class="flex-1 bg-white border-2 border-slate-400 rounded-xl shadow-inner overflow-hidden flex flex-col min-h-0">
+        <div id="examPassageMetaBar" class="bg-slate-100 border-b border-slate-300 px-3.5 py-1.5 flex items-center justify-between text-xs font-semibold text-slate-600 shrink-0">
           <span id="examPassageTitleLabel">Passage: Standard Practice Text</span>
           <span id="examStatusPrompt" class="text-indigo-700 font-bold">Start typing below to start the countdown timer...</span>
         </div>
         <div id="referencePassageBox" class="passage-pane flex-1 p-4 sm:p-5 overflow-y-auto text-slate-900 text-lg"></div>
       </div>
 
-      <!-- Pastel-Green Typing Textarea -->
-      <div class="flex-1 flex flex-col min-h-0">
+      <!-- Typing Textarea -->
+      <div id="examInputCard" class="flex-1 flex flex-col min-h-0">
         <textarea
           id="examTypingTextarea"
           autocomplete="off"
@@ -383,17 +404,17 @@
       </section>
 
       <!-- Owner Admin Control Bar (Only visible when Website Owner is logged in) -->
-      <section id="ownerAdminBar" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+      <section id="ownerAdminBar" class="hidden relative z-30 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-extrabold text-xs">👑 Website Owner Control Panel</span>
             <span class="text-xs sm:text-sm font-semibold text-amber-950">Any passage you upload or generate with AI is permanently saved for all students.</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="openUploadPassageModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer">+ Upload Passage</button>
-            <button type="button" onclick="openAddTipModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition cursor-pointer">+ Add Tip</button>
-            <button type="button" onclick="openAddUpdateModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">+ Post Update</button>
-            <button type="button" onclick="openOwnerSettingsModal()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-950 font-bold text-xs transition cursor-pointer">Audio & Password</button>
+            <button type="button" onclick="openUploadPassageModal()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer">+ Upload Passage</button>
+            <button type="button" onclick="openAddTipModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition cursor-pointer">+ Add Tip</button>
+            <button type="button" onclick="openAddUpdateModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">+ Post Update</button>
+            <button type="button" onclick="openOwnerSettingsModal()" class="px-3.5 py-2 rounded-xl bg-white border border-amber-400 hover:bg-amber-100 text-amber-950 font-extrabold text-xs transition cursor-pointer">🔊 Audio & Login Settings</button>
           </div>
         </div>
       </section>
@@ -876,17 +897,17 @@
   </div>
 
   <!-- 2. Owner Admin Login Modal -->
-  <div id="ownerLoginModal" class="hidden fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="ownerLoginModal" class="hidden fixed inset-0 z-[10050] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold text-slate-900">👑 Website Owner Login</h3>
         <button type="button" onclick="closeModal('ownerLoginModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
       </div>
-      <p class="text-xs text-slate-500">Restricted to the single authorized Website Owner email (`vijay@freetypingtest4all.com`).</p>
+      <p class="text-xs text-slate-500">Restricted to the single authorized Website Owner account.</p>
       <form onsubmit="handleOwnerLogin(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Owner Email</label>
-          <input type="email" id="ownerEmailInput" required value="vijay@freetypingtest4all.com" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Owner Username / Email</label>
+          <input type="text" id="ownerEmailInput" required placeholder="Enter Owner Username or Email" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Owner Password</label>
@@ -901,7 +922,7 @@
   </div>
 
   <!-- 3. Owner Upload Passage Modal -->
-  <div id="uploadPassageModal" class="hidden fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="uploadPassageModal" class="hidden fixed inset-0 z-[10050] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold text-slate-900">Upload Permanent Passage</h3>
@@ -924,18 +945,40 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Passage Content (Recommended ~600 words)</label>
-          <textarea id="newPassageText" rows="7" required placeholder="Paste full typing passage here..." class="w-full rounded-xl border border-slate-200 p-3 text-xs sm:text-sm"></textarea>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] text-slate-500">Paste passage text below or upload a `.txt` file:</span>
+            <input type="file" id="passageTxtFileInput" accept=".txt,text/plain" onchange="handlePassageTxtFileSelect(event)" class="hidden" />
+            <button type="button" onclick="document.getElementById('passageTxtFileInput').click()" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-[11px] transition cursor-pointer">
+              📄 Load .TXT File
+            </button>
+          </div>
+          <textarea id="newPassageText" rows="6" required placeholder="Paste full typing passage here..." class="w-full rounded-xl border border-slate-200 p-3 text-xs sm:text-sm"></textarea>
         </div>
+
+        <!-- Passage Upload Progress Indicator (Highly Visible) -->
+        <div id="passageUploadProgressBox" class="hidden bg-indigo-600 text-white rounded-2xl p-4 shadow-md space-y-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+            <span class="inline-flex items-center gap-2.5">
+              <span id="passageUploadSpinner" class="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin inline-block"></span>
+              <span id="passageUploadLabel">Uploading Passage...</span>
+            </span>
+            <span id="passageUploadPercent" class="font-mono-code text-base font-extrabold bg-white/20 px-2.5 py-0.5 rounded-lg">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-indigo-900/50 rounded-full overflow-hidden">
+            <div id="passageUploadBar" class="h-full bg-amber-300 rounded-full transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+
         <div class="flex justify-end gap-2">
           <button type="button" onclick="closeModal('uploadPassageModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm cursor-pointer">Save for All Students</button>
+          <button type="submit" id="savePassageSubmitBtn" class="px-5 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm cursor-pointer">Save for All Students</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- 4. Owner Add Tip Modal -->
-  <div id="addTipModal" class="hidden fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="addTipModal" class="hidden fixed inset-0 z-[10050] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold text-slate-900">Add Typing Tip (Text / Image)</h3>
@@ -963,7 +1006,7 @@
   </div>
 
   <!-- 5. Owner Add/Edit Update Modal -->
-  <div id="addUpdateModal" class="hidden fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="addUpdateModal" class="hidden fixed inset-0 z-[10050] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="updateModalHeading" class="text-lg font-extrabold text-slate-900">Post New Update</h3>
@@ -987,27 +1030,57 @@
     </div>
   </div>
 
-  <!-- 6. Owner Audio & Password Settings Modal -->
-  <div id="ownerSettingsModal" class="hidden fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <!-- 6. Owner Audio, Username & Password Settings Modal -->
+  <div id="ownerSettingsModal" class="hidden fixed inset-0 z-[10050] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">Owner Settings (Audio & Password)</h3>
+        <h3 class="text-lg font-extrabold text-slate-900">Owner Audio, Username & Password</h3>
         <button type="button" onclick="closeModal('ownerSettingsModal')" class="text-slate-400 hover:text-slate-700 font-bold text-lg cursor-pointer">✕</button>
       </div>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Upload Custom Keystroke Sound (MP3/WAV)</label>
-          <input type="file" accept="audio/*" onchange="handleCustomAudioUpload(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-bold" />
-          <div class="flex items-center justify-between mt-1.5">
-            <span id="customAudioStatusText" class="text-[11px] text-slate-500">Using built-in mechanical click sound</span>
-            <button type="button" onclick="resetCustomAudio()" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Reset Default</button>
+      <div class="space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <label class="block text-xs font-extrabold text-slate-800">1. Upload Custom Keystroke Sound (MP3 / WAV)</label>
+          <input type="file" id="customAudioFileInput" accept="audio/*" onchange="handleCustomAudioUpload(event)" class="hidden" />
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="document.getElementById('customAudioFileInput').click()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-2xs transition cursor-pointer">
+              📁 Choose Audio File
+            </button>
+            <button type="button" onclick="playKeystrokeSoundPreview()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-bold text-xs transition cursor-pointer">
+              🔊 Test Sound
+            </button>
+            <button type="button" onclick="resetCustomAudio()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition cursor-pointer">
+              Reset Default
+            </button>
           </div>
+          <!-- Audio Upload Progress Indicator (Highly Visible) -->
+          <div id="audioUploadProgressBox" class="hidden bg-indigo-600 text-white rounded-2xl p-3.5 shadow-md space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+              <span class="inline-flex items-center gap-2.5">
+                <span id="audioUploadSpinner" class="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin inline-block"></span>
+                <span id="audioUploadLabel">Uploading Audio...</span>
+              </span>
+              <span id="audioUploadPercent" class="font-mono-code text-base font-extrabold bg-white/20 px-2.5 py-0.5 rounded-lg">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-indigo-900/50 rounded-full overflow-hidden">
+              <div id="audioUploadBar" class="h-full bg-amber-300 rounded-full transition-all duration-150" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="customAudioStatusText" class="text-[11px] font-medium text-slate-600">Using built-in mechanical click sound</div>
         </div>
-        <hr class="border-slate-100" />
-        <form onsubmit="changeOwnerPassword(event)" class="space-y-2.5">
-          <label class="block text-xs font-bold text-slate-700">Change Owner Password</label>
-          <input type="password" id="newOwnerPasswordInput" required minlength="6" placeholder="New Password (min 6 chars)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
-          <button type="submit" class="w-full py-2 rounded-xl bg-slate-900 text-white font-bold text-xs cursor-pointer">Update Owner Password</button>
+
+        <form onsubmit="changeOwnerCredentials(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+          <div class="text-xs font-extrabold text-slate-800">2. Change Owner Username / Email & Password</div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Owner Username / Email ID</label>
+            <input type="text" id="newOwnerUsernameInput" required placeholder="Owner Username or Email" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">New Password (leave blank to keep current)</label>
+            <input type="password" id="newOwnerPasswordInput" minlength="6" placeholder="Enter new password (min 6 chars)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition cursor-pointer">
+            Save Owner Username & Password
+          </button>
         </form>
       </div>
     </div>
@@ -1149,12 +1222,13 @@
     /**
      * 1. SINGLE OWNER CREDENTIALS & STORAGE KEYS
      */
-    const OWNER_EMAIL = "vijay@freetypingtest4all.com";
+    const DEFAULT_OWNER_USER = "vijay@freetypingtest4all.com";
     const DEFAULT_OWNER_PASS = "Vijay@Admin2026";
 
     const STORAGE_KEYS = {
       CURRENT_USER: "ft4a_currentUser_v3",
       IS_OWNER: "ft4a_isOwner_v3",
+      OWNER_USER: "ft4a_ownerUser_v3",
       OWNER_PASS: "ft4a_ownerPass_v3",
       USERS_MAP: "ft4a_usersMap_v3",
       PASSAGES: "ft4a_passages_v3",
@@ -1653,34 +1727,63 @@
       if (el) el.classList.add("hidden");
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      seedDefaultData();
-      populateVolumeSelectors();
-      restoreUserAndOwnerSession();
-      populatePassageDropdowns();
-      syncAllControlLabels();
-      renderHeaderAuthArea();
-      renderPassageLibrary();
-      renderLeaderboard();
-      renderTipsSection();
-      renderUpdatesSection();
-      renderFeedbackSection();
-      renderSocialLinks();
-      attachExamTypingListeners();
-      setupLearnTypingModule();
-    });
+    function openOwnerLoginModal() {
+      const currentOwnerUser = localStorage.getItem(STORAGE_KEYS.OWNER_USER) || DEFAULT_OWNER_USER;
+      const inp = document.getElementById("ownerEmailInput");
+      if (inp) inp.value = currentOwnerUser;
+      openModal("ownerLoginModal");
+    }
 
-    function seedDefaultData() {
-      const storedPassages = readJSON(STORAGE_KEYS.PASSAGES, null);
-      if (!Array.isArray(storedPassages) || storedPassages.length === 0) {
+    function openUploadPassageModal() {
+      if (!state.isOwner) {
+        showToast("Please log in as Website Owner first.", "warn");
+        return;
+      }
+      openModal("uploadPassageModal");
+    }
+
+    function openOwnerSettingsModal() {
+      if (!state.isOwner) {
+        showToast("Please log in as Website Owner first.", "warn");
+        return;
+      }
+      const userInp = document.getElementById("newOwnerUsernameInput");
+      const passInp = document.getElementById("newOwnerPasswordInput");
+      if (userInp) userInp.value = localStorage.getItem(STORAGE_KEYS.OWNER_USER) || DEFAULT_OWNER_USER;
+      if (passInp) passInp.value = "";
+      openModal("ownerSettingsModal");
+    }
+
+    function openAddTipModal() {
+      if (!state.isOwner) {
+        showToast("Please log in as Website Owner first.", "warn");
+        return;
+      }
+      openModal("addTipModal");
+    }
+
+    function openAddUpdateModal() {
+      if (!state.isOwner) {
+        showToast("Please log in as Website Owner first.", "warn");
+        return;
+      }
+      document.getElementById("editUpdateId").value = "";
+      document.getElementById("updateModalHeading").textContent = "Post New Update";
+      document.getElementById("newUpdateTitle").value = "";
+      document.getElementById("newUpdateBody").value = "";
+      openModal("addUpdateModal");
+    }
+
+    function initializeDefaultData() {
+      const existingPassages = readJSON(STORAGE_KEYS.PASSAGES, null);
+      if (!existingPassages || existingPassages.length === 0) {
         writeJSON(STORAGE_KEYS.PASSAGES, DEFAULT_PASSAGES);
       } else {
-        // Ensure any passage under 550 words is cleaned up while keeping valid ones
-        const valid = storedPassages.filter(p => countWords(p.text) >= 550);
-        if (valid.length === 0) {
+        const validPassages = existingPassages.filter(p => countWords(p.text) >= 550);
+        if (validPassages.length === 0) {
           writeJSON(STORAGE_KEYS.PASSAGES, DEFAULT_PASSAGES);
-        } else if (valid.length !== storedPassages.length) {
-          writeJSON(STORAGE_KEYS.PASSAGES, valid);
+        } else if (validPassages.length !== existingPassages.length) {
+          writeJSON(STORAGE_KEYS.PASSAGES, validPassages);
         }
       }
 
@@ -1688,6 +1791,9 @@
       if (!readJSON(STORAGE_KEYS.UPDATES, null)) writeJSON(STORAGE_KEYS.UPDATES, DEFAULT_UPDATES);
       if (!readJSON(STORAGE_KEYS.REVIEWS, null)) writeJSON(STORAGE_KEYS.REVIEWS, DEFAULT_REVIEWS);
       if (!readJSON(STORAGE_KEYS.SOCIALS, null)) writeJSON(STORAGE_KEYS.SOCIALS, DEFAULT_SOCIALS);
+      if (!localStorage.getItem(STORAGE_KEYS.OWNER_USER)) {
+        localStorage.setItem(STORAGE_KEYS.OWNER_USER, DEFAULT_OWNER_USER);
+      }
       if (!localStorage.getItem(STORAGE_KEYS.OWNER_PASS)) {
         localStorage.setItem(STORAGE_KEYS.OWNER_PASS, DEFAULT_OWNER_PASS);
       }
@@ -1696,6 +1802,9 @@
       if (savedAudio) {
         state.customAudioDataUrl = savedAudio;
         state.customAudioPlayer = new Audio(savedAudio);
+        state.customAudioPlayer.loop = true;
+        const statusEl = document.getElementById("customAudioStatusText");
+        if (statusEl) statusEl.textContent = "Custom keystroke audio active (Auto-Loops during test)";
       }
     }
 
@@ -1782,7 +1891,7 @@
 
       const ownerBtnHtml = state.isOwner
         ? `<button type="button" onclick="logoutOwner()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-2xs transition cursor-pointer">👑 Owner (Logout)</button>`
-        : `<button type="button" onclick="openModal('ownerLoginModal')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer">Owner Admin</button>`;
+        : `<button type="button" onclick="openOwnerLoginModal()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer">Owner Admin</button>`;
 
       slot.innerHTML = `${userBlockHtml}${ownerBtnHtml}`;
 
@@ -1879,12 +1988,13 @@
 
     function handleOwnerLogin(e) {
       e.preventDefault();
-      const email = document.getElementById("ownerEmailInput").value.trim().toLowerCase();
+      const enteredUser = document.getElementById("ownerEmailInput").value.trim().toLowerCase();
       const pass = document.getElementById("ownerPassInput").value;
+      const storedUser = (localStorage.getItem(STORAGE_KEYS.OWNER_USER) || DEFAULT_OWNER_USER).trim().toLowerCase();
       const storedPass = localStorage.getItem(STORAGE_KEYS.OWNER_PASS) || DEFAULT_OWNER_PASS;
 
-      if (email !== OWNER_EMAIL) {
-        showToast("Access Denied: Only the single authorized Website Owner email can log in.", "error");
+      if (enteredUser !== storedUser) {
+        showToast("Access Denied: Invalid Website Owner Username / Email.", "error");
         return;
       }
       if (pass !== storedPass) {
@@ -1907,14 +2017,36 @@
 
     function logoutOwner() {
       state.isOwner = false;
-      localStorage.removeItem(STORAGE_KEYS.IS_OWNER);
+      localStorage.setItem(STORAGE_KEYS.IS_OWNER, "false");
       syncOwnerUI();
       renderHeaderAuthArea();
       renderPassageLibrary();
       renderTipsSection();
       renderUpdatesSection();
       renderFeedbackSection();
-      showToast("Exited Website Owner Mode.", "info");
+      showToast("Logged out of Owner Admin mode.", "info");
+    }
+
+    function changeOwnerCredentials(e) {
+      e.preventDefault();
+      if (!state.isOwner) return;
+      const newUser = document.getElementById("newOwnerUsernameInput").value.trim();
+      const newPass = document.getElementById("newOwnerPasswordInput").value.trim();
+      if (!newUser) {
+        showToast("Owner username/email cannot be empty.", "warn");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.OWNER_USER, newUser);
+      if (newPass.length > 0) {
+        if (newPass.length < 6) {
+          showToast("Password must be at least 6 characters.", "warn");
+          return;
+        }
+        localStorage.setItem(STORAGE_KEYS.OWNER_PASS, newPass);
+      }
+      document.getElementById("newOwnerPasswordInput").value = "";
+      closeModal("ownerSettingsModal");
+      showToast("Owner username & password saved!", "success");
     }
 
     function syncOwnerUI() {
@@ -1928,17 +2060,6 @@
         const el = document.getElementById(id);
         if (el) el.classList.toggle("hidden", !state.isOwner);
       });
-    }
-
-    function changeOwnerPassword(e) {
-      e.preventDefault();
-      if (!state.isOwner) return;
-      const newPass = document.getElementById("newOwnerPasswordInput").value.trim();
-      if (newPass.length < 6) return;
-      localStorage.setItem(STORAGE_KEYS.OWNER_PASS, newPass);
-      document.getElementById("newOwnerPasswordInput").value = "";
-      closeModal("ownerSettingsModal");
-      showToast("Owner password updated successfully.", "success");
     }
 
     /**
@@ -1986,6 +2107,8 @@
       state.soundOn = !state.soundOn;
       if (!state.soundOn) {
         stopAllKeyAudio();
+      } else if (state.activeExam && !state.examFinished && state.customAudioPlayer) {
+        playKeystrokeSound();
       }
       syncAllControlLabels();
     }
@@ -1993,6 +2116,9 @@
     function setVoiceVolume(val) {
       const parsed = Math.max(1, Math.min(10, Number(val) || 5));
       state.voiceVolume = parsed;
+      if (state.customAudioPlayer) {
+        state.customAudioPlayer.volume = Math.max(0.05, Math.min(1.0, parsed / 10));
+      }
       ["globalVolumeSelect", "examVolumeSelect"].forEach(id => {
         const sel = document.getElementById(id);
         if (sel) sel.value = String(parsed);
@@ -2055,7 +2181,7 @@
     }
 
     /**
-     * 10. KEYSTROKE AUDIO ENGINE (1-10 SCALE + AUTO-STOP ON TEST FINISH)
+     * 10. KEYSTROKE AUDIO ENGINE (1-10 SCALE + CONTINUOUS LOOP + AUTO-STOP ON TEST FINISH)
      */
     function playKeystrokeSound() {
       if (!state.soundOn) return;
@@ -2063,10 +2189,11 @@
 
       if (state.customAudioPlayer) {
         try {
-          state.customAudioPlayer.pause();
-          state.customAudioPlayer.currentTime = 0;
+          state.customAudioPlayer.loop = true;
           state.customAudioPlayer.volume = gainLevel;
-          state.customAudioPlayer.play().catch(() => {});
+          if (state.customAudioPlayer.paused || state.customAudioPlayer.ended) {
+            state.customAudioPlayer.play().catch(() => {});
+          }
           return;
         } catch (e) {}
       }
@@ -2102,31 +2229,114 @@
           state.customAudioPlayer.currentTime = 0;
         } catch (e) {}
       }
-      if (state.audioCtx && state.audioCtx.state === "running") {
-        state.audioCtx.suspend().catch(() => {});
+    }
+
+    function playKeystrokeSoundPreview() {
+      if (state.customAudioPlayer) {
+        try {
+          state.customAudioPlayer.pause();
+          state.customAudioPlayer.currentTime = 0;
+          state.customAudioPlayer.loop = true;
+          state.customAudioPlayer.volume = Math.max(0.05, Math.min(1.0, state.voiceVolume / 10));
+          state.customAudioPlayer.play().catch(() => {});
+          setTimeout(() => {
+            if (!state.activeExam && state.customAudioPlayer) {
+              state.customAudioPlayer.pause();
+              state.customAudioPlayer.currentTime = 0;
+            }
+          }, 2500);
+          return;
+        } catch (e) {}
       }
+      const prevSound = state.soundOn;
+      state.soundOn = true;
+      playKeystrokeSound();
+      state.soundOn = prevSound;
     }
 
     function handleCustomAudioUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      if (file.size > 2 * 1024 * 1024) {
-        showToast("Please upload an audio file under 2 MB.", "warn");
+      if (file.size > 4 * 1024 * 1024) {
+        showToast("Please upload an audio file under 4 MB.", "warn");
+        e.target.value = "";
         return;
       }
+
+      const progressBox = document.getElementById("audioUploadProgressBox");
+      const progressSpinner = document.getElementById("audioUploadSpinner");
+      const progressLabel = document.getElementById("audioUploadLabel");
+      const progressPct = document.getElementById("audioUploadPercent");
+      const progressBar = document.getElementById("audioUploadBar");
+
+      progressBox.classList.remove("hidden");
+      progressBox.className = "bg-indigo-600 text-white rounded-2xl p-3.5 shadow-md space-y-2";
+      if (progressSpinner) progressSpinner.classList.remove("hidden");
+      progressLabel.textContent = `Uploading "${file.name}"...`;
+      progressPct.textContent = "0%";
+      progressBar.style.width = "0%";
+
       const reader = new FileReader();
       reader.onload = () => {
         const dataUrl = reader.result;
-        localStorage.setItem(STORAGE_KEYS.CUSTOM_AUDIO, dataUrl);
-        state.customAudioDataUrl = dataUrl;
-        state.customAudioPlayer = new Audio(dataUrl);
-        document.getElementById("customAudioStatusText").textContent = `Custom sound loaded: ${file.name}`;
-        showToast("Custom keystroke audio saved!", "success");
+        let currentPct = 0;
+        const stepTimer = setInterval(() => {
+          currentPct = Math.min(100, currentPct + 10);
+          progressPct.textContent = `${currentPct}%`;
+          progressBar.style.width = `${currentPct}%`;
+          progressLabel.textContent = currentPct < 100
+            ? `Uploading "${file.name}"... (${currentPct}%)`
+            : `✅ Uploaded 100% — Ready!`;
+
+          if (currentPct >= 100) {
+            clearInterval(stepTimer);
+            if (progressSpinner) progressSpinner.classList.add("hidden");
+            progressBox.className = "bg-emerald-600 text-white rounded-2xl p-3.5 shadow-md space-y-2";
+            try {
+              localStorage.setItem(STORAGE_KEYS.CUSTOM_AUDIO, dataUrl);
+            } catch (storageErr) {
+              showToast("Audio loaded in active session (file too large for permanent browser cache).", "warn");
+            }
+            state.customAudioDataUrl = dataUrl;
+            state.customAudioPlayer = new Audio(dataUrl);
+            state.customAudioPlayer.loop = true;
+            document.getElementById("customAudioStatusText").textContent = `Custom sound loaded: ${file.name} (Loops until test finishes)`;
+            showToast(`Audio Uploaded 100%! Loops continuously until test completes.`, "success");
+            e.target.value = "";
+          }
+        }, 120);
       };
+
+      reader.onerror = () => {
+        progressBox.classList.add("hidden");
+        e.target.value = "";
+        showToast("Failed to upload audio file.", "error");
+      };
+
       reader.readAsDataURL(file);
     }
 
+    function handlePassageTxtFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const titleInput = document.getElementById("newPassageTitle");
+        const textArea = document.getElementById("newPassageText");
+        if (titleInput && !titleInput.value.trim()) {
+          titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+        }
+        if (textArea) {
+          textArea.value = String(reader.result || "").trim();
+        }
+        showToast(`Loaded "${file.name}". Click "Save for All Students" to upload.`, "info");
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
     function resetCustomAudio() {
+      stopAllKeyAudio();
       localStorage.removeItem(STORAGE_KEYS.CUSTOM_AUDIO);
       state.customAudioDataUrl = "";
       state.customAudioPlayer = null;
@@ -2200,20 +2410,56 @@
       const text = document.getElementById("newPassageText").value.trim().replace(/\s+/g, " ");
       if (!title || !text) return;
 
-      const passages = getAllPassages();
-      passages.unshift({
-        id: "owner_p_" + Date.now(),
-        title,
-        difficulty,
-        text
-      });
-      writeJSON(STORAGE_KEYS.PASSAGES, passages);
-      populatePassageDropdowns();
-      renderPassageLibrary();
-      document.getElementById("newPassageTitle").value = "";
-      document.getElementById("newPassageText").value = "";
-      closeModal("uploadPassageModal");
-      showToast("Passage saved permanently for all students!", "success");
+      const submitBtn = document.getElementById("savePassageSubmitBtn");
+      const progressBox = document.getElementById("passageUploadProgressBox");
+      const progressSpinner = document.getElementById("passageUploadSpinner");
+      const progressLabel = document.getElementById("passageUploadLabel");
+      const progressPct = document.getElementById("passageUploadPercent");
+      const progressBar = document.getElementById("passageUploadBar");
+
+      if (submitBtn) submitBtn.disabled = true;
+      progressBox.classList.remove("hidden");
+      progressBox.className = "bg-indigo-600 text-white rounded-2xl p-4 shadow-md space-y-2";
+      if (progressSpinner) progressSpinner.classList.remove("hidden");
+      progressLabel.textContent = "Uploading Passage...";
+      progressPct.textContent = "0%";
+      progressBar.style.width = "0%";
+
+      let pct = 0;
+      const interval = setInterval(() => {
+        pct = Math.min(100, pct + 10);
+        progressPct.textContent = `${pct}%`;
+        progressBar.style.width = `${pct}%`;
+        progressLabel.textContent = pct < 100
+          ? `Uploading Passage... (${pct}%)`
+          : `✅ Upload Complete (100%)!`;
+
+        if (pct >= 100) {
+          clearInterval(interval);
+          if (progressSpinner) progressSpinner.classList.add("hidden");
+          progressBox.className = "bg-emerald-600 text-white rounded-2xl p-4 shadow-md space-y-2";
+
+          const passages = getAllPassages();
+          passages.unshift({
+            id: "owner_p_" + Date.now(),
+            title,
+            difficulty,
+            text
+          });
+          writeJSON(STORAGE_KEYS.PASSAGES, passages);
+          populatePassageDropdowns();
+          renderPassageLibrary();
+
+          setTimeout(() => {
+            document.getElementById("newPassageTitle").value = "";
+            document.getElementById("newPassageText").value = "";
+            progressBox.classList.add("hidden");
+            if (submitBtn) submitBtn.disabled = false;
+            closeModal("uploadPassageModal");
+            showToast("Passage uploaded (100%) and saved for all students!", "success");
+          }, 900);
+        }
+      }, 120);
     }
 
     function deleteOwnerPassage(id) {
@@ -2651,9 +2897,10 @@
       state.examFinished = false;
       state.backspaceCount = 0;
 
+      const candidateName = state.currentUser ? state.currentUser.name : "Aspirant";
       document.getElementById("examHeaderTitle").textContent = config.examTitle;
       document.getElementById("examPassageTitleLabel").textContent = `Passage: ${passage.title} (${countWords(passage.text)} words)`;
-      document.getElementById("examCandidateName").textContent = state.currentUser ? state.currentUser.name : "Guest Aspirant";
+      document.getElementById("examCandidateName").textContent = candidateName;
       document.getElementById("examStatusPrompt").textContent = "Start typing below to start the countdown timer...";
       document.getElementById("examTimerDisplay").textContent = formatMMSS(state.secondsLeft);
 
@@ -2665,6 +2912,33 @@
       const refBox = document.getElementById("referencePassageBox");
       refBox.style.fontSize = `${state.examFontSize}px`;
       refBox.scrollTop = 0;
+
+      // Apply authentic TCS iON compact left-aligned dual-box layout for SSC CGL DEST
+      const isCgl = config.examType === "SSC_CGL";
+      const cglSub = document.getElementById("cglTcsSubheader");
+      const workspace = document.getElementById("examWorkspaceContainer");
+      const refCard = document.getElementById("examRefCard");
+      const inputCard = document.getElementById("examInputCard");
+      const metaBar = document.getElementById("examPassageMetaBar");
+
+      if (isCgl) {
+        cglSub.classList.remove("hidden");
+        document.getElementById("cglCandidateBadge").textContent = candidateName;
+        workspace.className = "flex-1 w-full bg-[#f3f4f6] px-3 sm:px-5 py-3 flex flex-col items-start justify-start gap-2.5 overflow-y-auto";
+        refCard.className = "w-full max-w-[660px] h-[225px] shrink-0 bg-white border border-slate-400 rounded-none shadow-none overflow-hidden flex flex-col";
+        inputCard.className = "w-full max-w-[660px] h-[225px] shrink-0 flex flex-col";
+        textarea.className = "w-full h-full p-3.5 border border-slate-900 rounded-none bg-white text-slate-950 text-lg resize-none focus:outline-none";
+        textarea.placeholder = "Start typing here to begin the test...";
+        metaBar.classList.add("hidden");
+      } else {
+        cglSub.classList.add("hidden");
+        workspace.className = "flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 flex flex-col gap-3 sm:gap-4 overflow-hidden";
+        refCard.className = "flex-1 bg-white border-2 border-slate-400 rounded-xl shadow-inner overflow-hidden flex flex-col min-h-0";
+        inputCard.className = "flex-1 flex flex-col min-h-0";
+        textarea.className = "typing-pane flex-1 w-full p-4 sm:p-5 border-2 border-slate-400 rounded-xl text-slate-950 text-lg resize-none shadow-inner";
+        textarea.placeholder = "Start typing here...";
+        metaBar.classList.remove("hidden");
+      }
 
       syncAllControlLabels();
       renderExamReferenceText();
@@ -3187,10 +3461,6 @@
       `).join("");
     }
 
-    function openAddTipModal() {
-      openModal("addTipModal");
-    }
-
     function saveOwnerTip(e) {
       e.preventDefault();
       if (!state.isOwner) return;
@@ -3239,14 +3509,6 @@
           ` : ""}
         </div>
       `).join("");
-    }
-
-    function openAddUpdateModal() {
-      document.getElementById("editUpdateId").value = "";
-      document.getElementById("updateModalHeading").textContent = "Post New Update";
-      document.getElementById("newUpdateTitle").value = "";
-      document.getElementById("newUpdateBody").value = "";
-      openModal("addUpdateModal");
     }
 
     function editOwnerUpdate(id) {
@@ -3643,6 +3905,23 @@
         shiftEl.classList.add("kbd-key-active");
       }
     }
+
+    window.onload = function () {
+      initializeDefaultData();
+      populateVolumeSelectors();
+      restoreUserAndOwnerSession();
+      renderHeaderAuthArea();
+      populatePassageDropdowns();
+      renderPassageLibrary();
+      renderLeaderboard();
+      renderTipsSection();
+      renderUpdatesSection();
+      renderFeedbackSection();
+      renderSocialLinks();
+      syncAllControlLabels();
+      attachExamTypingListeners();
+      setupLearnTypingModule();
+    };
   </script>
 </body>
 </html>
