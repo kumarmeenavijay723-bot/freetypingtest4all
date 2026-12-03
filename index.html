@@ -484,6 +484,32 @@
               </select>
             </div>
 
+            <!-- AI Word Limit Selector (Global sync with AI Studio & All 4 Exam Cards) -->
+            <div class="inline-flex items-center gap-1.5 bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-1.5">
+              <label for="globalWordLimitSelect" class="text-xs font-bold text-indigo-700">AI Words:</label>
+              <select id="globalWordLimitSelect" onchange="onWordLimitSelectChange(this.value)" class="ai-word-limit-select bg-transparent text-xs sm:text-sm font-extrabold text-indigo-900 focus:outline-none cursor-pointer">
+                <option value="custom">Custom</option>
+                <option value="300">300</option>
+                <option value="400">400</option>
+                <option value="500">500</option>
+                <option value="600" selected>600</option>
+                <option value="700">700</option>
+                <option value="800">800</option>
+                <option value="900">900</option>
+              </select>
+              <input
+                type="number"
+                id="globalCustomWordInput"
+                min="50"
+                max="3000"
+                value="600"
+                oninput="setAiWordLimit(this.value)"
+                placeholder="Words"
+                aria-label="Global Custom AI Word Count"
+                class="ai-custom-word-input hidden w-16 rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-800 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
             <!-- Backspace Toggle (Default ON) -->
             <button type="button" id="globalBackspaceBtn" onclick="toggleGlobalBackspace()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border bg-emerald-50 text-emerald-700 border-emerald-200 transition cursor-pointer">
               Backspace: ON
@@ -556,8 +582,21 @@
                   <select id="genPassageDropdown" class="shared-passage-select w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none"></select>
                 </div>
 
-                <div id="genAiWrap" class="hidden flex items-center justify-between bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
-                  <span class="text-xs font-semibold text-indigo-900">AI Passage (<span class="active-diff-text">Medium</span> • ~600 words)</span>
+                <div id="genAiWrap" class="hidden flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-semibold text-indigo-900">AI (<span class="active-diff-text">Medium</span>) • Words:</span>
+                    <select onchange="onWordLimitSelectChange(this.value)" aria-label="General Test AI Word Limit" class="ai-word-limit-select rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-900 focus:outline-none cursor-pointer">
+                      <option value="custom">Custom</option>
+                      <option value="300">300</option>
+                      <option value="400">400</option>
+                      <option value="500">500</option>
+                      <option value="600" selected>600</option>
+                      <option value="700">700</option>
+                      <option value="800">800</option>
+                      <option value="900">900</option>
+                    </select>
+                    <input type="number" min="50" max="3000" value="600" oninput="setAiWordLimit(this.value)" placeholder="Words" aria-label="General Custom AI Words" class="ai-custom-word-input hidden w-16 rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-800 focus:outline-none" />
+                  </div>
                   <button type="button" onclick="generateCardAiPreview('gen')" class="text-xs font-extrabold text-indigo-700 hover:underline cursor-pointer">Generate Now</button>
                 </div>
               </div>
@@ -612,8 +651,21 @@
                   <select id="cglPassageDropdown" class="shared-passage-select w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none"></select>
                 </div>
 
-                <div id="cglAiWrap" class="hidden flex items-center justify-between bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
-                  <span class="text-xs font-semibold text-indigo-900">AI Passage (<span class="active-diff-text">Medium</span> • ~600 words)</span>
+                <div id="cglAiWrap" class="hidden flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-semibold text-indigo-900">AI (<span class="active-diff-text">Medium</span>) • Words:</span>
+                    <select onchange="onWordLimitSelectChange(this.value)" aria-label="SSC CGL AI Word Limit" class="ai-word-limit-select rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-900 focus:outline-none cursor-pointer">
+                      <option value="custom">Custom</option>
+                      <option value="300">300</option>
+                      <option value="400">400</option>
+                      <option value="500">500</option>
+                      <option value="600" selected>600</option>
+                      <option value="700">700</option>
+                      <option value="800">800</option>
+                      <option value="900">900</option>
+                    </select>
+                    <input type="number" min="50" max="3000" value="600" oninput="setAiWordLimit(this.value)" placeholder="Words" aria-label="SSC CGL Custom AI Words" class="ai-custom-word-input hidden w-16 rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-800 focus:outline-none" />
+                  </div>
                   <button type="button" onclick="generateCardAiPreview('cgl')" class="text-xs font-extrabold text-indigo-700 hover:underline cursor-pointer">Generate Now</button>
                 </div>
               </div>
@@ -674,8 +726,21 @@
                   <select id="chslPassageDropdown" class="shared-passage-select w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none"></select>
                 </div>
 
-                <div id="chslAiWrap" class="hidden flex items-center justify-between bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
-                  <span class="text-xs font-semibold text-indigo-900">AI Passage (<span class="active-diff-text">Medium</span> • ~600 words)</span>
+                <div id="chslAiWrap" class="hidden flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-semibold text-indigo-900">AI (<span class="active-diff-text">Medium</span>) • Words:</span>
+                    <select onchange="onWordLimitSelectChange(this.value)" aria-label="SSC CHSL AI Word Limit" class="ai-word-limit-select rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-900 focus:outline-none cursor-pointer">
+                      <option value="custom">Custom</option>
+                      <option value="300">300</option>
+                      <option value="400">400</option>
+                      <option value="500">500</option>
+                      <option value="600" selected>600</option>
+                      <option value="700">700</option>
+                      <option value="800">800</option>
+                      <option value="900">900</option>
+                    </select>
+                    <input type="number" min="50" max="3000" value="600" oninput="setAiWordLimit(this.value)" placeholder="Words" aria-label="SSC CHSL Custom AI Words" class="ai-custom-word-input hidden w-16 rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-800 focus:outline-none" />
+                  </div>
                   <button type="button" onclick="generateCardAiPreview('chsl')" class="text-xs font-extrabold text-indigo-700 hover:underline cursor-pointer">Generate Now</button>
                 </div>
               </div>
@@ -728,8 +793,21 @@
                   <select id="aiimsPassageDropdown" class="shared-passage-select w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none"></select>
                 </div>
 
-                <div id="aiimsAiWrap" class="hidden flex items-center justify-between bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
-                  <span class="text-xs font-semibold text-indigo-900">AI Passage (<span class="active-diff-text">Medium</span> • ~600 words)</span>
+                <div id="aiimsAiWrap" class="hidden flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-200/80 rounded-xl px-3 py-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-semibold text-indigo-900">AI (<span class="active-diff-text">Medium</span>) • Words:</span>
+                    <select onchange="onWordLimitSelectChange(this.value)" aria-label="AIIMS CRE AI Word Limit" class="ai-word-limit-select rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-900 focus:outline-none cursor-pointer">
+                      <option value="custom">Custom</option>
+                      <option value="300">300</option>
+                      <option value="400">400</option>
+                      <option value="500">500</option>
+                      <option value="600" selected>600</option>
+                      <option value="700">700</option>
+                      <option value="800">800</option>
+                      <option value="900">900</option>
+                    </select>
+                    <input type="number" min="50" max="3000" value="600" oninput="setAiWordLimit(this.value)" placeholder="Words" aria-label="AIIMS CRE Custom AI Words" class="ai-custom-word-input hidden w-16 rounded-lg border border-indigo-300 bg-white px-2 py-0.5 text-xs font-extrabold text-indigo-800 focus:outline-none" />
+                  </div>
                   <button type="button" onclick="generateCardAiPreview('aiims')" class="text-xs font-extrabold text-indigo-700 hover:underline cursor-pointer">Generate Now</button>
                 </div>
               </div>
@@ -750,8 +828,8 @@
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">
               <span>🤖 Free AI Passage Generator (500 Topics • No Login Required)</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Generate 600-Word AI Passage & Shared Passage Library</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Pick a difficulty, generate a ~600-word exam passage instantly, or launch any pre-loaded passage below.</p>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Generate AI Passage & Shared Passage Library</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Pick difficulty and word count (Custom or 300–900 words), generate an AI passage instantly, or launch any pre-loaded passage below.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
@@ -760,6 +838,31 @@
               <option value="Medium" selected>Medium</option>
               <option value="Hard">Hard</option>
             </select>
+            <!-- AI Word Limit Selector (Custom first, 600 default, 300..900 options) -->
+            <div class="inline-flex items-center gap-1.5 bg-indigo-50/70 border border-indigo-200 rounded-xl px-3 py-1.5">
+              <label for="studioWordLimitSelect" class="text-xs font-bold text-indigo-700">Words:</label>
+              <select id="studioWordLimitSelect" onchange="onWordLimitSelectChange(this.value)" class="ai-word-limit-select bg-transparent text-xs sm:text-sm font-extrabold text-indigo-900 focus:outline-none cursor-pointer">
+                <option value="custom">Custom</option>
+                <option value="300">300 Words</option>
+                <option value="400">400 Words</option>
+                <option value="500">500 Words</option>
+                <option value="600" selected>600 Words</option>
+                <option value="700">700 Words</option>
+                <option value="800">800 Words</option>
+                <option value="900">900 Words</option>
+              </select>
+              <input
+                type="number"
+                id="studioCustomWordInput"
+                min="50"
+                max="3000"
+                value="600"
+                oninput="setAiWordLimit(this.value)"
+                placeholder="Enter words"
+                aria-label="Custom AI Word Count"
+                class="ai-custom-word-input hidden w-24 rounded-lg border border-indigo-300 bg-white px-2.5 py-1 text-xs font-extrabold text-indigo-800 focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
             <button type="button" id="studioGenerateBtn" onclick="generateStudioAiPassage()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer">
               ✨ Generate Random AI Passage
             </button>
@@ -1120,7 +1223,7 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">New Password (leave blank to keep current)</label>
-            <input type="password" id="newOwnerPasswordInput" minlength="6" placeholder="Enter new password (min 6 chars)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm" />
+            <input type="password" id="newOwnerPasswordInput" minlength="4" placeholder="Enter new password (min 4 chars)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm" />
           </div>
           <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition cursor-pointer">
             Save Owner Username & Password
@@ -1267,13 +1370,13 @@
      * 1. SINGLE OWNER CREDENTIALS & STORAGE KEYS
      */
     const DEFAULT_OWNER_USER = "vijay@freetypingtest4all.com";
-    const DEFAULT_OWNER_PASS = "Vijay@Admin2026";
+    const DEFAULT_OWNER_PASS = "mh221";
 
     const STORAGE_KEYS = {
       CURRENT_USER: "ft4a_currentUser_v3",
       IS_OWNER: "ft4a_isOwner_v3",
       OWNER_USER: "ft4a_ownerUser_v3",
-      OWNER_PASS: "ft4a_ownerPass_v3",
+      OWNER_PASS: "ft4a_ownerPass_v4",
       USERS_MAP: "ft4a_usersMap_v3",
       PASSAGES: "ft4a_passages_v3",
       TIPS: "ft4a_tips_v3",
@@ -1685,6 +1788,7 @@
       currentUser: null,
       isOwner: false,
       difficulty: "Medium",
+      aiWordLimit: 600,
       backspaceOn: true,
       highlightOn: false,
       soundOn: false,
@@ -2083,8 +2187,8 @@
       }
       localStorage.setItem(STORAGE_KEYS.OWNER_USER, newUser);
       if (newPass.length > 0) {
-        if (newPass.length < 6) {
-          showToast("Password must be at least 6 characters.", "warn");
+        if (newPass.length < 4) {
+          showToast("Password must be at least 4 characters.", "warn");
           return;
         }
         localStorage.setItem(STORAGE_KEYS.OWNER_PASS, newPass);
@@ -2130,6 +2234,41 @@
       if (sSel) sSel.value = diff;
       document.querySelectorAll(".active-diff-text").forEach(el => {
         el.textContent = diff;
+      });
+    }
+
+    function onWordLimitSelectChange(val) {
+      const isCustom = val === "custom";
+      document.querySelectorAll(".ai-word-limit-select").forEach(sel => {
+        sel.value = val;
+      });
+      document.querySelectorAll(".ai-custom-word-input").forEach(inp => {
+        if (isCustom) {
+          inp.classList.remove("hidden");
+        } else {
+          inp.classList.add("hidden");
+        }
+      });
+      if (isCustom) {
+        const sInp = document.getElementById("studioCustomWordInput");
+        const gInp = document.getElementById("globalCustomWordInput");
+        const activeVal = (sInp && sInp.value) || (gInp && gInp.value) || state.aiWordLimit || 600;
+        setAiWordLimit(activeVal);
+      } else {
+        setAiWordLimit(val);
+      }
+    }
+
+    function setAiWordLimit(val) {
+      const parsed = Math.max(50, Math.min(3000, parseInt(val, 10) || 600));
+      state.aiWordLimit = parsed;
+      document.querySelectorAll(".ai-custom-word-input").forEach(inp => {
+        if (document.activeElement !== inp) {
+          inp.value = String(parsed);
+        }
+      });
+      document.querySelectorAll(".active-wordlimit-text").forEach(el => {
+        el.textContent = String(parsed);
       });
     }
 
@@ -2517,11 +2656,12 @@
     }
 
     /**
-     * Zero-Login Puter.js AI Passage Engine (500 Topics • Easy / Medium / Hard • Strict ~600 Words)
+     * Zero-Login Puter.js AI Passage Engine (500 Topics • Easy / Medium / Hard • Custom/Preset Word Count)
      * Uses Puter AI (gpt-4o-mini) silently when available without ever triggering a sign-in modal,
      * and falls back instantaneously to buildSmartTopicPassage() if unauthenticated or offline.
      */
-    async function generateSixHundredWordAiPassage(difficulty) {
+    async function generateSixHundredWordAiPassage(difficulty, targetWordCount) {
+      const desiredWords = Math.max(50, Math.min(3000, parseInt(targetWordCount, 10) || state.aiWordLimit || 600));
       const randomTopic = topicsList[Math.floor(Math.random() * topicsList.length)];
       let generatedText = "";
 
@@ -2531,7 +2671,7 @@
         Hard: "Use complex academic and editorial vocabulary, multi-clause sentences, heavy punctuation (semicolons, colons, dashes, parentheses, quotation marks), and realistic numbers, percentages, and years."
       };
 
-      const prompt = `Write a strict 600-word single plain-paragraph typing test passage on the topic "${randomTopic}". Difficulty: ${difficulty}. ${difficultyRules[difficulty] || difficultyRules.Medium} Output ONLY the plain paragraph text with no title, no headings, no bullet points, and no markdown.`;
+      const prompt = `Write a strict ${desiredWords}-word single plain-paragraph typing test passage on the topic "${randomTopic}". Difficulty: ${difficulty}. ${difficultyRules[difficulty] || difficultyRules.Medium} Output ONLY the plain paragraph text with no title, no headings, no bullet points, and no markdown.`;
 
       try {
         if (window.puter && puter.ai && typeof puter.ai.chat === "function") {
@@ -2545,17 +2685,18 @@
               ? response
               : (response && response.message && response.message.content ? response.message.content : "");
             const cleaned = String(rawText || "").replace(/[#*_`>-]/g, " ").replace(/\s+/g, " ").trim();
-            if (countWords(cleaned) >= 480) {
-              generatedText = difficulty === "Easy" ? cleaned.replace(/[0-9]/g, "") : cleaned;
+            if (countWords(cleaned) >= Math.floor(desiredWords * 0.85)) {
+              const adjusted = difficulty === "Easy" ? cleaned.replace(/[0-9]/g, "") : cleaned;
+              generatedText = adjusted.split(/\s+/).filter(Boolean).slice(0, desiredWords).join(" ");
             }
           }
         }
       } catch (err) {
-        // Silently fall back to inbuilt ~600-word topic synthesizer without showing any login popup
+        // Silently fall back to inbuilt topic synthesizer without showing any login popup
       }
 
-      if (!generatedText || countWords(generatedText) < 550) {
-        generatedText = buildSmartTopicPassage(randomTopic, difficulty);
+      if (!generatedText || countWords(generatedText) < Math.floor(desiredWords * 0.95)) {
+        generatedText = buildSmartTopicPassage(randomTopic, difficulty, desiredWords);
       }
 
       const passageObj = {
@@ -2565,8 +2706,8 @@
         text: generatedText
       };
 
-      // If Website Owner is logged in, automatically save to permanent shared student list
-      if (state.isOwner) {
+      // If Website Owner is logged in and passage meets the 550+ word library threshold, save permanently
+      if (state.isOwner && countWords(generatedText) >= 550) {
         const passages = getAllPassages();
         passages.unshift(passageObj);
         writeJSON(STORAGE_KEYS.PASSAGES, passages);
@@ -2593,7 +2734,8 @@
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function buildSmartTopicPassage(topic, difficulty) {
+    function buildSmartTopicPassage(topic, difficulty, targetWordCount = 600) {
+      const desiredWords = Math.max(50, Math.min(3000, parseInt(targetWordCount, 10) || 600));
       const topicLower = topic.toLowerCase();
 
       if (difficulty === "Easy") {
@@ -2629,18 +2771,20 @@
         const words = [];
         words.push(...pickRandomItem(easyOpeners).split(/\s+/));
         let round = 0;
-        while (words.length < 585) {
+        while (words.length < desiredWords) {
           const batch = shuffleArray(easyAngles);
           for (const sentence of batch) {
-            if (words.length >= 585) break;
+            if (words.length >= desiredWords) break;
             words.push(...sentence.split(/\s+/));
           }
           round++;
-          if (round > 10) break;
+          if (round > 30) break;
         }
-        words.push(...pickRandomItem(easyClosers).split(/\s+/));
+        if (words.length < desiredWords) {
+          words.push(...pickRandomItem(easyClosers).split(/\s+/));
+        }
         // Strip any stray digits to strictly satisfy Easy difficulty rules
-        return words.slice(0, 610).join(" ").replace(/[0-9]/g, "");
+        return words.slice(0, desiredWords).join(" ").replace(/[0-9]/g, "");
       }
 
       if (difficulty === "Hard") {
@@ -2674,17 +2818,19 @@
         const words = [];
         words.push(...pickRandomItem(hardOpeners).split(/\s+/));
         let round = 0;
-        while (words.length < 585) {
+        while (words.length < desiredWords) {
           const batch = shuffleArray(hardClauses);
           for (const sentence of batch) {
-            if (words.length >= 585) break;
+            if (words.length >= desiredWords) break;
             words.push(...sentence.split(/\s+/));
           }
           round++;
-          if (round > 10) break;
+          if (round > 30) break;
         }
-        words.push(...pickRandomItem(hardClosers).split(/\s+/));
-        return words.slice(0, 612).join(" ");
+        if (words.length < desiredWords) {
+          words.push(...pickRandomItem(hardClosers).split(/\s+/));
+        }
+        return words.slice(0, desiredWords).join(" ");
       }
 
       // Medium (Default): Formal SSC CGL / CHSL / DSSSB / AIIMS exam-grade prose
@@ -2717,34 +2863,43 @@
       const words = [];
       words.push(...pickRandomItem(medOpeners).split(/\s+/));
       let round = 0;
-      while (words.length < 585) {
+      while (words.length < desiredWords) {
         const batch = shuffleArray(medClauses);
         for (const sentence of batch) {
-          if (words.length >= 585) break;
+          if (words.length >= desiredWords) break;
           words.push(...sentence.split(/\s+/));
         }
         round++;
-        if (round > 10) break;
+        if (round > 30) break;
       }
-      words.push(...pickRandomItem(medClosers).split(/\s+/));
-      return words.slice(0, 608).join(" ");
+      if (words.length < desiredWords) {
+        words.push(...pickRandomItem(medClosers).split(/\s+/));
+      }
+      return words.slice(0, desiredWords).join(" ");
     }
 
     async function generateStudioAiPassage() {
       const btn = document.getElementById("studioGenerateBtn");
       const origLabel = btn ? btn.textContent : "✨ Generate Random AI Passage";
+      const limitSel = document.getElementById("studioWordLimitSelect");
+      const customInp = document.getElementById("studioCustomWordInput");
+      const targetWords = limitSel && limitSel.value === "custom"
+        ? (parseInt(customInp && customInp.value, 10) || 600)
+        : (parseInt(limitSel && limitSel.value, 10) || state.aiWordLimit || 600);
+      setAiWordLimit(targetWords);
+
       if (btn) {
         btn.disabled = true;
-        btn.textContent = "⏳ Generating ~600-Word AI Passage...";
+        btn.textContent = `⏳ Generating ${state.aiWordLimit}-Word AI Passage...`;
       }
       try {
-        const passage = await generateSixHundredWordAiPassage(state.difficulty);
+        const passage = await generateSixHundredWordAiPassage(state.difficulty, state.aiWordLimit);
         state.studioAiPassage = passage;
         document.getElementById("studioAiResultBox").classList.remove("hidden");
         document.getElementById("studioAiTopicBadge").textContent = passage.title;
         document.getElementById("studioAiMetaBadge").textContent = `(${countWords(passage.text)} words • ${passage.difficulty})`;
         document.getElementById("studioAiTextPreview").textContent = passage.text;
-        showToast("Generated ~600-word AI passage!", "success");
+        showToast(`Generated ${countWords(passage.text)}-word AI passage!`, "success");
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -2768,8 +2923,8 @@
     }
 
     async function generateCardAiPreview(cardKey) {
-      showToast(`Generating ~600-word ${state.difficulty} AI passage...`, "info");
-      const passage = await generateSixHundredWordAiPassage(state.difficulty);
+      showToast(`Generating ${state.aiWordLimit}-word ${state.difficulty} AI passage...`, "info");
+      const passage = await generateSixHundredWordAiPassage(state.difficulty, state.aiWordLimit);
       state.cardAiGenerated[cardKey] = passage;
       showToast(`Ready (${countWords(passage.text)}w): ${passage.title}`, "success");
     }
@@ -2907,10 +3062,10 @@
         const prevText = startBtn ? startBtn.textContent : "";
         if (startBtn) {
           startBtn.disabled = true;
-          startBtn.textContent = "⏳ Generating ~600-Word Passage...";
+          startBtn.textContent = `⏳ Generating ${state.aiWordLimit}-Word Passage...`;
         }
         try {
-          passage = state.cardAiGenerated[cardKey] || await generateSixHundredWordAiPassage(state.difficulty);
+          passage = state.cardAiGenerated[cardKey] || await generateSixHundredWordAiPassage(state.difficulty, state.aiWordLimit);
           state.cardAiGenerated[cardKey] = null;
         } finally {
           if (startBtn) {
